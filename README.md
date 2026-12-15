@@ -91,10 +91,15 @@ SAUCE_PASSWORD=       # Sauce Demo password
 
 ## Test Coverage
 
-- **API (7):** GET user, POST create, DELETE, PUT, PATCH, successful registration, and registration with missing password.
-- **UI:** login with POM and with fixtures, inventory access with a saved session, adding a backpack to the cart.
-- **Mocking (8 + parameterized):** custom response, 500/400/401/403 errors, intercepting and modifying a real response, 3-second delay, and full network drop.
-- **Flaky:** a test that passes on retry, to demonstrate `retries`.
+| Spec | Type | What it checks |
+|------|------|----------------|
+| `tests/login.spec.ts` | UI | A user logs in with valid credentials (POM) and reaches the inventory |
+| `tests/loginFixture.spec.ts` | UI | Same login flow, using custom fixtures |
+| `tests/inventory.spec.ts` | UI | The inventory loads with the saved `storageState`, no manual login |
+| `tests/purchase.spec.ts` | UI | A user adds a backpack to the cart and the badge shows `1` |
+| `tests/mocking.spec.ts` | UI, network mocking | Mocked responses, delay, network drop, and 500/400/401/403 errors |
+| `tests/api.spec.ts` | API | User CRUD (GET, POST, PUT, PATCH, DELETE) and registration (success and missing password) |
+| `tests/flaky.spec.ts` | Demo | A test that passes only on retry, to demonstrate `retries` |
 
 ## CI/CD
 
